@@ -607,7 +607,7 @@ html.rot #app{position:fixed;top:0;left:0;transform-origin:0 0;transform:rotate(
   // képarányt megtartó elemek: 'b' = alulra igazítva, 'c' = középre
   KG.variant = function (it) { var h = Math.sin(Math.round(it.x) * 12.9898 + Math.round(it.y) * 78.233) * 43758.5453; return Math.floor((h - Math.floor(h)) * 5) % 5; };
   KG.varName = function (base, v) { var n = v ? base + '_' + (v + 1) : base; return (KG.IMG && KG.IMG[n]) ? n : base; };
-  KG.IMGFIT = { plate: 'b', plate_on: 'b', weightsensor: 'b', weightsensor_on: 'b', portal_in: 'c', portal_out: 'c', portal_swirl: 'c', car: 'b', pendulum: 'c', plunger: 'b', starter: 'b', trampoline: 'b', button_on: 'b', pipe_out: 'c', pipe_in: 'b', fan: 'c', hammer: 'c', alarm: 'b', radio: 'b', kettle: 'b', blender: 'b', bubbles: 'b', vacuum: 'b', toothbrush: 'c', flashlight: 'c', faucet: 'c', pistol: 'c', wateringcan: 'b', iron: 'b', hotair: 'b', rocket: 'b', frog: 'b', horse: 'b', glove: 'c', balloon: 'c', umbrella: 'b', mug: 'b', broom: 'b', pedalbin: 'b', pedalbin_open: 'b', key: 'c', bulb: 'b', bulb_on: 'b', match: 'b', magnifier: 'c', clap: 'b', clap_on: 'b', toggle: 'b', toggle_on: 'b', battery: 'b', candle: 'b', candle_on: 'b', lamp: 'b', lamp_on: 'b', hourglass: 'c', hourglass_glass: 'c', yoyo: 'c', skateboard: 'b', train: 'b', metronome_base: 'b', winch: 'b', scale_base: 'b', bucket: 'b', counterweight: 'b', crane: 'c', hanger: 'c', sandbag: 'b', spiral: 'b', aquarium: 'b', cooler: 'b', glass: 'b', sluice: 'b', andgate: 'c', counter: 'c', barrier: 'b', bellows: 'c', extension: 'b', float_b: 'c', peg: 'c', pillow: 'b', plane: 'c', sponge: 'b', windmill: 'b', metronome: 'c', solar: 'b', solar_on: 'b', lift: 'b', belt: 'c', gear_big: 'c', gear_small: 'c', belt_wheel: 'c', winch_drum: 'c', hourglass_glass: 'c', flashlight_on: 'c', pedalbin_open: 'b', toggle_on: 'b', clap_on: 'b', bulb_on: 'b', scale_base: 'b', metronome_base: 'b', card: 'c', roller: 'c', doorstop: 'b', curtain: 'c', pulley: 'c', tray: 'c', mirror: 'c', pan: 'c' };
+  KG.IMGFIT = { plate: 'b', plate_on: 'b', weightsensor: 'b', weightsensor_on: 'b', portal_in: 'c', portal_out: 'c', portal_swirl: 'c', car: 'b', pendulum: 'c', plunger: 'b', starter: 'b', trampoline: 'b', button_on: 'b', pipe_out: 'c', pipe_in: 'b', fan: 'c', hammer: 'c', alarm: 'b', radio: 'b', kettle: 'b', blender: 'b', bubbles: 'b', vacuum: 'b', toothbrush: 'c', flashlight: 'c', faucet: 'c', pistol: 'c', wateringcan: 'b', iron: 'b', hotair: 'b', rocket: 'b', frog: 'b', horse: 'b', glove: 'c', balloon: 'c', umbrella: 'b', mug: 'b', broom: 'b', pedalbin: 'b', pedalbin_open: 'b', key: 'c', bulb: 'b', bulb_on: 'b', match: 'b', magnifier: 'c', clap: 'b', clap_on: 'b', toggle: 'b', toggle_on: 'b', battery: 'b', candle: 'b', candle_on: 'b', lamp: 'b', lamp_on: 'b', hourglass: 'c', hourglass_glass: 'c', yoyo: 'c', skateboard: 'b', train: 'b', metronome_base: 'b', winch: 'b', scale_base: 'b', bucket: 'b', counterweight: 'b', crane: 'c', hanger: 'c', sandbag: 'b', spiral: 'b', aquarium: 'b', cooler: 'b', glass: 'b', sluice: 'b', andgate: 'c', counter: 'c', barrier: 'b', bellows: 'c', extension: 'b', float_b: 'c', peg: 'c', pillow: 'b', plane: 'c', sponge: 'b', windmill: 'c', metronome: 'c', solar: 'b', solar_on: 'b', lift: 'b', belt: 'c', gear_big: 'c', gear_small: 'c', belt_wheel: 'c', winch_drum: 'c', hourglass_glass: 'c', flashlight_on: 'c', pedalbin_open: 'b', toggle_on: 'b', clap_on: 'b', bulb_on: 'b', scale_base: 'b', metronome_base: 'b', card: 'c', roller: 'c', doorstop: 'b', curtain: 'c', pulley: 'c', tray: 'c', mirror: 'c', pan: 'c' };
   function ov(ctx, name, w, h, ox, oy, sx) {
     var im = img(name); if (!im) return false;
     ctx.save(); if (sx === -1) ctx.scale(-1, 1);
@@ -1944,7 +1944,13 @@ html.rot #app{position:fixed;top:0;left:0;transform-origin:0 0;transform:rotate(
   // Kártyavár: bármi hozzáér → összeomlik
   GD.cardhouse = {
     name: nm('Kártyavár', 'Kartenhaus', 'House of cards'), cat: 'toy', size: [90, 100],
-    build: function (w, it) { var bs = []; [[-20, 0, 0.3], [20, 0, -0.3], [0, -46, 0.3 * 0], [-20, -60, 0.3], [20, -60, -0.3]].forEach(function (p, i) { var hz = i === 2; bs.push(w.add({ x: it.x + p[0] * (hz ? 0 : 0.6), y: it.y + p[1], a: p[2], parts: [hz ? KG.box(70, 3) : KG.box(3, 44)], density: 0.15, e: 0.05, mu: 0.9, kind: 'card' })); }); return { bodies: bs, main: bs[0] }; },
+    build: function (w, it) { var bs = []; [[-20, 0, 0.3], [20, 0, -0.3], [0, -23, 0], [-20, -45.5, 0.3], [20, -45.5, -0.3]].forEach(function (p, i) { var hz = i === 2; bs.push(w.add({ x: it.x + p[0] * (hz ? 0 : 0.6), y: it.y + p[1], a: p[2], parts: [hz ? KG.box(70, 3) : KG.box(3, 44)], density: 0.15, e: 0.05, mu: 0.9, kind: 'card' })); }); bs.forEach(function (b) { b._mass = [b.invM, b.invI, b.m]; b.invM = 0; b.invI = 0; b.m = 0; b.kinematic = true; }); return { bodies: bs, main: bs[0], frozen: true, cx: it.x, cy: it.y }; },
+    step: function (inst, game) {
+      if (!inst.frozen) return;
+      var hit = false;
+      game.insts.forEach(function (i) { if (hit || i === inst || !i.bodies) return; i.bodies.forEach(function (b) { if (hit || b.static || b.kinematic || b.sensor || b.enabled === false) return; if (Math.abs(b.x - inst.cx) < 56 && b.y > inst.cy - 112 && b.y < inst.cy + 34) hit = true; }); });
+      if (hit) { inst.frozen = false; inst.bodies.forEach(function (b) { b.invM = b._mass[0]; b.invI = b._mass[1]; b.m = b._mass[2]; b.kinematic = false; b.vx = 0; b.vy = 0; b.w = 0; }); }
+    },
     draw: function (ctx, inst) { inst.bodies.forEach(function (b, i) { inB(ctx, b, function () { var hz = i === 2; if (hz ? (ctx.rotate(Math.PI / 2), U.img(ctx, 'card', 10, 70)) : U.img(ctx, 'card', 10, 44)) return; if (hz) ctx.rotate(-Math.PI / 2); ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#E2574C'; ctx.lineWidth = 1; if (hz) { rr(ctx, -35, -2, 70, 4, 1); } else { rr(ctx, -2.5, -22, 5, 44, 1); } ctx.fill(); ctx.stroke(); }); }); }
   };
 })(typeof window !== 'undefined' ? window : globalThis);
@@ -2001,7 +2007,7 @@ html.rot #app{position:fixed;top:0;left:0;transform-origin:0 0;transform:rotate(
       game.insts.forEach(function (i) { if ((i.g === 'fan' || i.g === 'tablefan' || i.g === 'bellows') && (i.on || (i.puff && game.time - i.puff < 0.35))) { var d = Math.hypot(i.main.x - b.x, i.main.y - b.y); if (d < 380) push += (i.g === 'bellows' ? 3 : 1) * (1 - d / 420); } });
       inst.outW += (push * 14 - inst.outW * 0.6) * dt; inst.a += inst.outW * dt; if (Math.abs(inst.outW) > 0.3) U.busy(inst, game, 0.3);
     },
-    draw: function (ctx, inst) { var b = inst.main; fillR(ctx, b.x - 3, b.y, 6, 70, 3, '#8C6A3F'); ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(inst.a); if (!pic(ctx, inst, 80, 80)) { var cols = ['#FF6B5E', '#FFD166', '#5BD48A', '#7FD0FF']; for (var i = 0; i < 4; i++) { ctx.save(); ctx.rotate(i * Math.PI / 2); ctx.fillStyle = cols[i]; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(36, -6); ctx.lineTo(10, -34); ctx.closePath(); ctx.fill(); ctx.restore(); } C(ctx, 0, 0, 5, '#FFF'); } ctx.restore(); }
+    draw: function (ctx, inst) { var b = inst.main; fillR(ctx, b.x - 3, b.y, 6, 70, 3, '#8C6A3F'); ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(inst.a); if (!pic(ctx, inst, 84, 84)) { var cols = ['#FF6B5E', '#FFD166', '#5BD48A', '#7FD0FF']; for (var i = 0; i < 4; i++) { ctx.save(); ctx.rotate(i * Math.PI / 2); ctx.fillStyle = cols[i]; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(36, -6); ctx.lineTo(10, -34); ctx.closePath(); ctx.fill(); ctx.restore(); } C(ctx, 0, 0, 5, '#FFF'); } ctx.restore(); }
   };
   // Papírrepülő: lökésre vagy fújásra elsiklik
   GD.plane = {
@@ -2532,7 +2538,7 @@ html.rot #app{position:fixed;top:0;left:0;transform-origin:0 0;transform:rotate(
 (function (G) {
   var KG = G.KG, t = KG.t, GD = KG.GADGETS;
   var $ = function (id) { return document.getElementById(id); };
-  var NW = 10, PER = 20, TOTAL = 200, VERSION = '1.5.0';
+  var NW = 10, PER = 20, TOTAL = 200, VERSION = '1.5.1';
 
   /* ---------- mentés ---------- */
   var S;
