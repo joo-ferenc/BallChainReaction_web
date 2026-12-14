@@ -1,4 +1,4 @@
-# Ball Chain Reaction – 1.5.1
+# Ball Chain Reaction – 1.5.2
 
 Láncreakciós golyós fejtörő: a játékos eszközöket tesz le, és a lánc végén a golyó célba ér, megszólal a csengő vagy felkapcsol a lámpa.
 Készítő: Joó Ferenc
@@ -10,6 +10,10 @@ Készítő: Joó Ferenc
 - Rendszerek: lökés, súly, kötél/csiga, levegő, áram, fény (tükör, napelem), hang (tapskapcsoló), víz, hő, forgás (fogaskerék, csörlő)
 - Szabad építés: csak a már megszerzett eszközökkel
 - Nyelvek: magyar, német, angol
+
+## Újdonságok az 1.5.2-ben
+
+- **Új szélkerék-kép** (szár nélkül, a közepe pontosan a forgáspontban). A fa szárat a játék rajzolja a lapátok mögé, a lapátok vannak elöl.
 
 ## Újdonságok az 1.5.1-ben
 
@@ -82,7 +86,7 @@ Projekt: `C:\AndroidAppok\BallChainReaction2`, csomagnév: `com.jooferenc.ballch
 | `AndroidManifest.xml` | `app/src/main/` |
 | `build.gradle.kts` (Module :app) | `app/` |
 
-Fordítás: Build → Clean Project, majd Run ▶. A verzió a Beállítások alján látszik: **Ball Chain Reaction 1.5.1**.
+Fordítás: Build → Clean Project, majd Run ▶. A verzió a Beállítások alján látszik: **Ball Chain Reaction 1.5.2**.
 
 Ha „Incompatible Gradle JVM version” hiba jön: a `gradle/wrapper/gradle-wrapper.properties` fájlban a Gradle-verzió legyen **9.6.0** (vagy újabb).
 

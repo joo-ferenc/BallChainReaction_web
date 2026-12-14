@@ -2007,7 +2007,7 @@ html.rot #app{position:fixed;top:0;left:0;transform-origin:0 0;transform:rotate(
       game.insts.forEach(function (i) { if ((i.g === 'fan' || i.g === 'tablefan' || i.g === 'bellows') && (i.on || (i.puff && game.time - i.puff < 0.35))) { var d = Math.hypot(i.main.x - b.x, i.main.y - b.y); if (d < 380) push += (i.g === 'bellows' ? 3 : 1) * (1 - d / 420); } });
       inst.outW += (push * 14 - inst.outW * 0.6) * dt; inst.a += inst.outW * dt; if (Math.abs(inst.outW) > 0.3) U.busy(inst, game, 0.3);
     },
-    draw: function (ctx, inst) { var b = inst.main; fillR(ctx, b.x - 3, b.y, 6, 70, 3, '#8C6A3F'); ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(inst.a); if (!pic(ctx, inst, 84, 84)) { var cols = ['#FF6B5E', '#FFD166', '#5BD48A', '#7FD0FF']; for (var i = 0; i < 4; i++) { ctx.save(); ctx.rotate(i * Math.PI / 2); ctx.fillStyle = cols[i]; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(36, -6); ctx.lineTo(10, -34); ctx.closePath(); ctx.fill(); ctx.restore(); } C(ctx, 0, 0, 5, '#FFF'); } ctx.restore(); }
+    draw: function (ctx, inst) { var b = inst.main; fillR(ctx, b.x - 4.5, b.y, 9, 72, 4.5, '#1B2A4A'); fillR(ctx, b.x - 3, b.y + 1.5, 6, 69, 3, '#C98A4B'); fillR(ctx, b.x - 2, b.y + 3, 2, 64, 1, 'rgba(255,230,190,0.7)'); ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(inst.a); if (!pic(ctx, inst, 84, 84)) { var cols = ['#FF6B5E', '#FFD166', '#5BD48A', '#7FD0FF']; for (var i = 0; i < 4; i++) { ctx.save(); ctx.rotate(i * Math.PI / 2); ctx.fillStyle = cols[i]; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(36, -6); ctx.lineTo(10, -34); ctx.closePath(); ctx.fill(); ctx.restore(); } C(ctx, 0, 0, 5, '#FFF'); } ctx.restore(); }
   };
   // Papírrepülő: lökésre vagy fújásra elsiklik
   GD.plane = {
@@ -2538,7 +2538,7 @@ html.rot #app{position:fixed;top:0;left:0;transform-origin:0 0;transform:rotate(
 (function (G) {
   var KG = G.KG, t = KG.t, GD = KG.GADGETS;
   var $ = function (id) { return document.getElementById(id); };
-  var NW = 10, PER = 20, TOTAL = 200, VERSION = '1.5.1';
+  var NW = 10, PER = 20, TOTAL = 200, VERSION = '1.5.2';
 
   /* ---------- mentés ---------- */
   var S;
